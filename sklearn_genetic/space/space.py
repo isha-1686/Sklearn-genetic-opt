@@ -1,6 +1,7 @@
 import numpy as np
 from scipy import stats
 import random
+from typing import Optional, Any
 
 from .space_parameters import (
     IntegerDistributions,
@@ -18,8 +19,8 @@ class Integer(BaseDimension):
         lower: int = None,
         upper: int = None,
         distribution: str = "uniform",
-        random_state=None,
-    ):
+        random_state: Optional[int] = None,
+    ) -> None:
         """
         Parameters
         ----------
@@ -58,7 +59,7 @@ class Integer(BaseDimension):
         if self.distribution == IntegerDistributions.uniform.value:
             self.rvs = stats.randint.rvs
 
-    def sample(self):
+    def sample(self) -> int:
         """Sample a random value from the assigned distribution"""
 
         return self.rvs(self.lower, self.upper + 1, random_state=self.rng)
@@ -72,8 +73,8 @@ class Continuous(BaseDimension):
         lower: float = None,
         upper: float = None,
         distribution: str = "uniform",
-        random_state=None,
-    ):
+        random_state: Optional[int] = None,
+    ) -> None:
         """
         Parameters
         ----------
@@ -116,7 +117,7 @@ class Continuous(BaseDimension):
         elif self.distribution == ContinuousDistributions.log_uniform.value:
             self.rvs = stats.loguniform.rvs
 
-    def sample(self):
+    def sample(self) -> float:
         """Sample a random value from the assigned distribution"""
 
         return self.rvs(self.lower, self.shifted_upper, random_state=self.rng)
@@ -130,8 +131,8 @@ class Categorical(BaseDimension):
         choices: list = None,
         priors: list = None,
         distribution: str = "choice",
-        random_state=None,
-    ):
+        random_state: Optional[int] = None,
+    ) -> None:
         """
         Parameters
         ----------
@@ -175,7 +176,7 @@ class Categorical(BaseDimension):
         if self.distribution == CategoricalDistributions.choice.value:
             self.rvs = self.rng.choice if self.rng else random.choice
 
-    def sample(self):
+    def sample(self) -> Any:
         """Sample a random value from the assigned distribution"""
 
         return self.rvs(self.choices)
